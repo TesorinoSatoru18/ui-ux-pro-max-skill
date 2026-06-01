@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>De Bougenville — Beachfront Boutique Resort, North Sulawesi</title>
+<meta name="description" content="An exclusive beachfront boutique resort on Pantai Tulap, Kombi, North Sulawesi. Deluxe sea-view rooms, a garden restaurant, and the quiet of the Maluku Sea." />
+<meta name="theme-color" content="#143735" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="De Bougenville — Beachfront Boutique Resort" />
+<meta property="og:description" content="Beside the sea, far from the noise. A boutique retreat on Pantai Tulap, North Sulawesi." />
+<meta property="og:image" content="https://images.unsplash.com/photo-1505228395891-9a51e7e86bf6?w=1200&q=80&auto=format&fit=crop" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          sand:   '#f4ece0',
+          cream:  '#faf6ef',
+          ink:    '#2c2620',
+          teal:   '#1f4e4a',
+          'teal-deep': '#143735',
+          terra:  '#bd6a47',
+          'terra-dark': '#a3542f',
+          muted:  '#7d7468',
+          line:   '#d8cdbc',
+          gold:   '#e7c9a8',
+        },
+        fontFamily: {
+          serif: ['"Cormorant Garamond"', 'serif'],
+          sans:  ['Jost', 'sans-serif'],
+        },
+        maxWidth: { wrap: '1200px' },
+      }
+    }
+  }
+</script>
+
+<style>
+  html{scroll-behavior:smooth}
+  body{font-family:'Jost',sans-serif;background:#faf6ef;color:#2c2620;line-height:1.7;font-weight:300;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,h4,.serif{font-family:'Cormorant Garamond',serif;line-height:1.12}
+  .eyebrow{font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:#bd6a47;font-weight:400}
+
+  /* Accessible focus ring */
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{
+    outline:2px solid #bd6a47;outline-offset:3px;border-radius:2px}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 28px;font-size:11.5px;
+    letter-spacing:.2em;text-transform:uppercase;border:1px solid currentColor;transition:all .35s cubic-bezier(.2,.7,.2,1);
+    cursor:pointer;min-height:46px}
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(0)}
+  .btn-solid{background:#bd6a47;color:#fff;border-color:#bd6a47}
+  .btn-solid:hover{background:#1f4e4a;border-color:#1f4e4a}
+
+  /* Nav */
+  nav{transition:background .4s,padding .4s,box-shadow .4s}
+  .nav-link{position:relative;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;transition:color .3s}
+  .nav-link::after{content:"";position:absolute;left:0;bottom:-5px;width:0;height:1px;background:#bd6a47;transition:width .3s}
+  .nav-link:hover::after{width:100%}
+
+  /* Hero gradients */
+  .hero-veil{background:linear-gradient(180deg,rgba(20,40,38,.30) 0%,rgba(20,40,38,.10) 38%,rgba(20,40,38,.78) 100%)}
+
+  /* Reveal on scroll */
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .stagger > *{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .stagger.in > *{opacity:1;transform:none}
+  .stagger.in > *:nth-child(2){transition-delay:.08s}
+  .stagger.in > *:nth-child(3){transition-delay:.16s}
+  .stagger.in > *:nth-child(4){transition-delay:.24s}
+  .stagger.in > *:nth-child(5){transition-delay:.32s}
+  .stagger.in > *:nth-child(6){transition-delay:.40s}
+
+  .exp-card:hover{background:#143735;border-color:#143735;transform:translateY(-6px)}
+  .exp-card:hover *{color:#fff!important}
+  .exp-card:hover .exp-ico{background:rgba(231,201,168,.18);border-color:transparent}
+
+  .gal-item{overflow:hidden}
+  .gal-item img{transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .5s}
+  .gal-item:hover img{transform:scale(1.06);filter:saturate(1.15)}
+
+  /* Lightbox */
+  .lightbox{position:fixed;inset:0;z-index:90;background:rgba(20,40,38,.92);display:none;align-items:center;justify-content:center;padding:24px}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:92vw;max-height:86vh;object-fit:contain;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+
+  /* WhatsApp float */
+  .wa{transition:transform .3s,box-shadow .3s}
+  .wa:hover{transform:scale(1.08)}
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}
+    .rv,.stagger > *{opacity:1!important;transform:none!important}
+  }
+</style>
+</head>
+<body>
+
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-teal-deep focus:text-white focus:px-4 focus:py-2 focus:text-sm">Skip to content</a>
+
+<!-- WhatsApp float -->
+<a class="wa fixed bottom-6 right-6 z-[60] w-14 h-14 rounded-full bg-[#25d366] flex items-center justify-center shadow-[0_12px_30px_rgba(37,211,102,.45)]"
+   href="https://wa.me/628999441177?text=Hello%20De%20Bougenville%2C%20I'd%20like%20to%20ask%20about%20a%20stay." aria-label="Chat on WhatsApp" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" class="w-7 h-7 fill-white" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.523 5.26l-.999 3.648 3.965-1.717zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+</a>
+
+<!-- Nav -->
+<nav id="nav" class="fixed top-0 inset-x-0 z-50 py-5 bg-transparent">
+  <div class="max-w-wrap mx-auto px-6 sm:px-8 flex items-center justify-between">
+    <a href="#main" class="logo font-serif text-[25px] tracking-[.04em] text-white transition-colors duration-300" id="logo">
+      De Bougenville
+      <small class="block font-sans text-[8.5px] tracking-[.42em] uppercase mt-px font-normal">Beachfront Resort</small>
+    </a>
+    <div id="navLinks" class="nav-links hidden md:flex gap-8 items-center text-white" data-nav>
+      <a href="#about"      class="nav-link">The Resort</a>
+      <a href="#rooms"      class="nav-link">Stay</a>
+      <a href="#experience" class="nav-link">Experience</a>
+      <a href="#gallery"    class="nav-link">Gallery</a>
+      <a href="#reviews"    class="nav-link">Reviews</a>
+      <a href="#location"   class="nav-link">Find Us</a>
+      <a href="#reserve"    class="btn nav-cta border-white/60 text-white hover:bg-white hover:text-teal">Reserve</a>
+    </div>
+    <button class="burger md:hidden flex flex-col gap-[5px] p-2 z-[60]" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span class="block w-6 h-[1.5px] bg-white transition-all"></span>
+      <span class="block w-6 h-[1.5px] bg-white transition-all"></span>
+      <span class="block w-6 h-[1.5px] bg-white transition-all"></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div id="mobileMenu" class="fixed inset-0 z-[55] bg-teal-deep flex-col items-center justify-center gap-8 text-white text-lg hidden">
+  <a href="#about"      class="mob-link tracking-[.14em] uppercase">The Resort</a>
+  <a href="#rooms"      class="mob-link tracking-[.14em] uppercase">Stay</a>
+  <a href="#experience" class="mob-link tracking-[.14em] uppercase">Experience</a>
+  <a href="#gallery"    class="mob-link tracking-[.14em] uppercase">Gallery</a>
+  <a href="#reviews"    class="mob-link tracking-[.14em] uppercase">Reviews</a>
+  <a href="#location"   class="mob-link tracking-[.14em] uppercase">Find Us</a>
+  <a href="#reserve"    class="btn border-gold text-gold mt-4">Reserve a Stay</a>
+</div>
+
+<main id="main">
+
+<!-- Hero -->
+<header class="relative min-h-[100svh] flex items-end overflow-hidden">
+  <img src="https://images.unsplash.com/photo-1505228395891-9a51e7e86bf6?w=1600&q=80&auto=format&fit=crop"
+       alt="Aerial view of a turquoise bay meeting a quiet tropical shoreline at De Bougenville" class="absolute inset-0 w-full h-full object-cover" fetchpriority="high" />
+  <div class="hero-veil absolute inset-0"></div>
+
+  <div class="relative z-[2] w-full max-w-wrap mx-auto px-6 sm:px-8 pb-24 md:pb-28 text-white">
+    <span class="eyebrow !text-gold">Pantai Tulap · North Sulawesi</span>
+    <h1 class="text-[clamp(46px,8.5vw,108px)] font-normal mt-4 mb-3 tracking-[.01em]">
+      Beside the sea,<br><em class="italic text-gold">far from the noise</em>
+    </h1>
+    <p class="max-w-[440px] text-base text-white/90 mb-7">
+      An exclusive beachfront boutique resort where the Maluku Sea meets a quiet stretch of Tulap Beach.
+    </p>
+
+    <!-- Trust line -->
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 mb-8 text-sm text-white/90">
+      <span class="flex items-center gap-1.5" aria-label="Rated 4.9 out of 5">
+        <span class="flex text-gold" aria-hidden="true">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg>
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg>
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg>
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg>
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg>
+        </span>
+        <strong class="font-medium">4.9</strong>
+      </span>
+      <span class="text-white/60">·</span>
+      <span>120+ guest stays</span>
+      <span class="text-white/60">·</span>
+      <span>100&nbsp;m private beachfront</span>
+    </div>
+
+    <div class="flex gap-4 flex-wrap">
+      <a href="#reserve" class="btn btn-solid">Reserve a Stay</a>
+      <a href="#about" class="btn text-white border-white/55 hover:bg-white hover:text-teal">Discover More</a>
+    </div>
+  </div>
+
+  <span class="hidden sm:flex absolute bottom-9 right-10 z-[2] text-white text-[11px] tracking-[.2em] uppercase items-center gap-3">
+    Scroll<span class="w-11 h-px bg-white/60"></span>
+  </span>
+</header>
+
+<!-- Quick booking bar -->
+<section aria-label="Check availability" class="relative z-[3] -mt-px">
+  <div class="max-w-wrap mx-auto px-6 sm:px-8">
+    <form id="quickBook" class="bg-cream border border-line shadow-[0_30px_70px_-40px_rgba(20,40,38,.5)] -translate-y-10 md:-translate-y-12
+           grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto] gap-px bg-line">
+      <label class="bg-cream p-5 flex flex-col gap-1.5">
+        <span class="eyebrow !tracking-[.22em]">Check-in</span>
+        <input type="date" name="checkin" id="qb-in" required class="bg-transparent text-ink font-sans text-sm outline-none" />
+      </label>
+      <label class="bg-cream p-5 flex flex-col gap-1.5">
+        <span class="eyebrow !tracking-[.22em]">Check-out</span>
+        <input type="date" name="checkout" id="qb-out" required class="bg-transparent text-ink font-sans text-sm outline-none" />
+      </label>
+      <label class="bg-cream p-5 flex flex-col gap-1.5">
+        <span class="eyebrow !tracking-[.22em]">Guests</span>
+        <select name="guests" id="qb-guests" class="bg-transparent text-ink font-sans text-sm outline-none">
+          <option value="1 guest">1 guest</option>
+          <option value="2 guests" selected>2 guests</option>
+          <option value="3 guests">3 guests</option>
+          <option value="4 guests">4 guests</option>
+          <option value="5+ guests">5+ guests</option>
+        </select>
+      </label>
+      <button type="submit" class="btn btn-solid !min-h-full px-8 m-px sm:col-span-2 lg:col-span-1">Check Availability</button>
+    </form>
+  </div>
+</section>
+
+<!-- Amenities strip -->
+<section class="border-y border-line bg-sand/60">
+  <div class="max-w-wrap mx-auto px-6 sm:px-8 py-7 grid grid-cols-2 md:grid-cols-4 gap-6 stagger">
+    <div class="flex items-center gap-3 text-sm text-muted">
+      <svg class="w-6 h-6 text-teal shrink-0" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 18c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0 3-1.5 4.5 0 3 1.5 4.5 0M12 3v8m0 0c-2 0-4 1-4 3m4-3c2 0 4 1 4 3"/></svg>
+      Private beachfront
+    </div>
+    <div class="flex items-center gap-3 text-sm text-muted">
+      <svg class="w-6 h-6 text-teal shrink-0" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 11l1-4a2 2 0 012-1.5h10A2 2 0 0118 7l1 4m-15 0h16m-16 0v6m16-6v6M6 17v2m12-2v2M7 14h2m6 0h2"/></svg>
+      Free private parking
+    </div>
+    <div class="flex items-center gap-3 text-sm text-muted">
+      <svg class="w-6 h-6 text-teal shrink-0" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v8a3 3 0 003 3v7M7 3v5m4-5v5m-2-5v5M17 3c-1.5 1-2 3-2 6s.5 4 2 4v8"/></svg>
+      Garden restaurant
+    </div>
+    <div class="flex items-center gap-3 text-sm text-muted">
+      <svg class="w-6 h-6 text-teal shrink-0" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2 8.5C5 6 9 4.5 12 4.5S19 6 22 8.5M5 12c2-1.7 4.5-2.5 7-2.5s5 .8 7 2.5m-11 3.5c1.2-1 2.5-1.5 4-1.5s2.8.5 4 1.5M12 19h.01"/></svg>
+      Free Wi-Fi &amp; minimarket
+    </div>
+  </div>
+</section>
+
+<!-- Intro -->
+<section class="py-28 md:py-32" id="about">
+  <div class="max-w-wrap mx-auto px-6 sm:px-8 grid lg:grid-cols-[1fr_1.05fr] gap-16 lg:gap-20 items-center">
+    <div class="rv">
+      <span class="eyebrow">The Resort</span>
+      <h2 class="text-[clamp(34px,4.4vw,58px)] font-medium mt-4 mb-6">A small resort with a <em class="italic text-teal">generous sea</em></h2>
+      <p class="text-muted mb-5 max-w-[460px]">De Bougenville is an intimate boutique retreat on the shore of Pantai Tulap, in the Kombi district of Minahasa. A handful of deluxe rooms, a garden that runs to the sand, and a kitchen that knows the coast.</p>
+      <p class="text-muted mb-6 max-w-[460px]">This is somewhere to slow down — to wake to the water, breakfast on the terrace, and let the day arrange itself around the tide.</p>
+      <a href="#rooms" class="btn text-teal border-teal hover:bg-teal hover:text-white mt-2">View the Rooms</a>
+    </div>
+    <div class="rv relative">
+      <img src="https://images.unsplash.com/photo-1540541338287-41700207dee6?w=900&q=80&auto=format&fit=crop"
+           alt="Palm garden opening onto the beach at golden hour" loading="lazy" width="900" height="600"
+           class="w-full h-[420px] lg:h-[560px] object-cover" />
+      <div class="absolute -bottom-8 -left-6 sm:-left-8 bg-teal-deep text-white px-8 py-7 w-[210px] shadow-xl">
+        <div class="font-serif text-[50px] leading-none text-gold">100m</div>
+        <p class="text-xs tracking-[.06em] text-white/80 mt-2">of private beachfront on the Maluku Sea</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Rooms -->
+<section class="py-28 bg-sand" id="rooms">
+  <div class="max-w-wrap mx-auto px-6 sm:px-8">
+    <div class="text-center max-w-[620px] mx-auto mb-16 rv">
+      <span class="eyebrow">The Stay</span>
+      <h2 class="text-[clamp(32px,4.4vw,56px)] font-medium mt-3">The <em class="italic text-teal">Deluxe Sea-View</em> Room</h2>
+      <p class="text-muted mt-4">Every room at De Bougenville faces the water — a private balcony, the sound of the surf, and nothing between you and the horizon.</p>
+    </div>
+
+    <div class="grid lg:grid-cols-[1.15fr_.85fr] bg-cream shadow-[0_30px_70px_-40px_rgba(20,40,38,.4)] rv">
+      <div class="relative min-h-[320px] lg:min-h-[560px]">
+        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1100&q=80&auto=format&fit=crop"
+             alt="Deluxe sea-view room with a private balcony overlooking the water" loading="lazy"
+             class="absolute inset-0 w-full h-full object-cover" />
+        <span class="absolute top-5 left-5 bg-cream/95 text-ink text-[11px] tracking-[.16em] uppercase px-4 py-2">Best seller</span>
+      </div>
+      <div class="p-9 sm:p-12 lg:p-14">
+        <span class="eyebrow">Sleeps 2 · Balcony</span>
+        <h3 class="text-[34px] sm:text-[38px] font-medium mt-3 mb-1">Deluxe Double Room</h3>
+        <div class="flex items-baseline gap-2 mb-5">
+          <span class="font-serif text-[28px] text-terra">Rp 750k</span>
+          <span class="text-sm text-muted">/ night · sea-view balcony</span>
+        </div>
+        <p class="text-muted text-sm mb-2">A calm, light-filled room opening onto a private terrace above the beach. Air-conditioned comfort with a bath ensuite — designed for couples and quiet escapes.</p>
+        <ul class="my-7 border-t border-line">
+          <li class="py-3.5 border-b border-line text-sm text-muted flex gap-3.5 items-center"><span class="w-1.5 h-1.5 rounded-full bg-terra shrink-0"></span>Private balcony with uninterrupted sea view</li>
+          <li class="py-3.5 border-b border-line text-sm text-muted flex gap-3.5 items-center"><span class="w-1.5 h-1.5 rounded-full bg-terra shrink-0"></span>Air-conditioning &amp; ensuite bathroom with bath</li>
+          <li class="py-3.5 border-b border-line text-sm text-muted flex gap-3.5 items-center"><span class="w-1.5 h-1.5 rounded-full bg-terra shrink-0"></span>Work desk, electric kettle &amp; wardrobe</li>
+          <li class="py-3.5 border-b border-line text-sm text-muted flex gap-3.5 items-center"><span class="w-1.5 h-1.5 rounded-full bg-terra shrink-0"></span>Direct access to the garden and beach</li>
+        </ul>
+        <a href="#reserve" class="btn btn-solid w-full sm:w-auto">Check Availability</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Experience -->
+<section class="py-28 md:py-32" id="experience">
+  <div class="max-w-wrap mx-auto px-6 sm:px-8">
+    <div class="text-center max-w-[620px] mx-auto mb-16 rv">
+      <span class="eyebrow">On the Grounds</span>
+      <h2 class="text-[clamp(32px,4.4vw,56px)] font-medium mt-3">More than a <em class="italic text-teal">room with a view</em></h2>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 stagger">
+      <article class="exp-card p-10 border border-line bg-cream transition-all duration-300">
+        <span class="exp-ico inline-flex w-12 h-12 items-center justify-center border border-line text-teal mb-5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v8a3 3 0 003 3v7M7 3v5m4-5v5m-2-5v5M17 3c-1.5 1-2 3-2 6s.5 4 2 4v8"/></svg>
+        </span>
+        <h3 class="text-[24px] font-medium mb-2">Garden Restaurant</h3>
+        <p class="text-sm text-muted">Indonesian and Chinese cooking, halal options, and an Asian breakfast served as the sun comes up over the water.</p>
+      </article>
+      <article class="exp-card p-10 border border-line bg-cream transition-all duration-300">
+        <span class="exp-ico inline-flex w-12 h-12 items-center justify-center border border-line text-teal mb-5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2 4 4 .6-3 3 .7 4.1L12 13l-3.4 1.7.7-4.1-3-3L11 7z"/><path stroke-linecap="round" stroke-linejoin="round" d="M5 21h14"/></svg>
+        </span>
+        <h3 class="text-[24px] font-medium mb-2">Function Hall</h3>
+        <p class="text-sm text-muted">A beachfront hall for weddings, gatherings, and celebrations — the sea as your backdrop.</p>
+      </article>
+      <article class="exp-card p-10 border border-line bg-cream transition-all duration-300">
+        <span class="exp-ico inline-flex w-12 h-12 items-center justify-center border border-line text-teal mb-5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 18c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0 3-1.5 4.5 0 3 1.5 4.5 0M12 3v8m0 0c-2 0-4 1-4 3m4-3c2 0 4 1 4 3"/></svg>
+        </span>
+        <h3 class="text-[24px] font-medium mb-2">Beach &amp; Garden</h3>
+        <p class="text-sm text-muted">A lush garden and a spacious terrace running down to a quiet, swimmable shoreline.</p>
+      </article>
+      <article class="exp-card p-10 border border-line bg-cream transition-all duration-300">
+        <span class="exp-ico inline-flex w-12 h-12 items-center justify-center border border-line text-teal mb-5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14l-1 11a1 1 0 01-1 1H7a1 1 0 01-1-1L5 8zm3 0V6a4 4 0 018 0v2"/></svg>
+        </span>
+        <h3 class="text-[24px] font-medium mb-2">On-Site Minimarket</h3>
+        <p class="text-sm text-muted">Everyday essentials and travel snacks, a few steps from your room.</p>
+      </article>
+      <article class="exp-card p-10 border border-line bg-cream transition-all duration-300">
+        <span class="exp-ico inline-flex w-12 h-12 items-center justify-center border border-line text-teal mb-5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 11l1-4a2 2 0 012-1.5h10A2 2 0 0118 7l1 4m-15 0h16m-16 0v6m16-6v6M6 17v2m12-2v2M7 14h2m6 0h2"/></svg>
+        </span>
+        <h3 class="text-[24px] font-medium mb-2">Free Private Parking</h3>
+        <p class="text-sm text-muted">Secure, complimentary on-site parking — arrive by car and leave it there.</p>
+      </article>
+      <article class="exp-card p-10 border border-line bg-cream transition-all duration-300">
+        <span class="exp-ico inline-flex w-12 h-12 items-center justify-center border border-line text-teal mb-5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3a9 9 0 100 18 9 9 0 000-18zm0 4v5l3 2"/></svg>
+        </span>
+        <h3 class="text-[24px] font-medium mb-2">Quiet, by Design</h3>
+        <p class="text-sm text-muted">A boutique scale means fewer guests, more space, and a coastline that feels like your own.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Gallery -->
+<section class="pt-8 pb-28 md:pb-32" id="gallery">
+  <div class="max-w-wrap mx-auto px-6 sm:px-8">
+    <div class="text-center max-w-[620px] mx-auto mb-16 rv">
+      <span class="eyebrow">Gallery</span>
+      <h2 class="text-[clamp(32px,4.4vw,56px)] font-medium mt-3">Moments at <em class="italic text-teal">De Bougenville</em></h2>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 auto-rows-[150px] md:auto-rows-[200px] gap-3.5 rv">
+      <button class="gal-item col-span-2 row-span-2" data-full="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&q=80&auto=format&fit=crop">
+        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=900&q=80&auto=format&fit=crop" alt="Empty stretch of beach with turquoise water" loading="lazy" class="w-full h-full object-cover" />
+      </button>
+      <button class="gal-item" data-full="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=80&auto=format&fit=crop">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80&auto=format&fit=crop" alt="Plated coastal cuisine at the garden restaurant" loading="lazy" class="w-full h-full object-cover" />
+      </button>
+      <button class="gal-item" data-full="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=1200&q=80&auto=format&fit=crop">
+        <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=600&q=80&auto=format&fit=crop" alt="Breakfast table set on a sunlit terrace" loading="lazy" class="w-full h-full object-cover" />
+      </button>
+      <button class="gal-item col-span-2" data-full="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=1600&q=80&auto=format&fit=crop">
+        <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?w=900&q=80&auto=format&fit=crop" alt="Sun loungers facing the sea at golden hour" loading="lazy" class="w-full h-full object-cover" />
+      </button>
+      <button class="gal-item" data-full="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=1200&q=80&auto=format&fit=crop">
+        <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=600&q=80&auto=format&fit=crop" alt="Interior of a calm, light-filled deluxe room" loading="lazy" class="w-full h-full object-cover" />
+      </button>
+      <button class="gal-item" data-full="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=1200&q=80&auto=format&fit=crop">
+        <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=600&q=80&auto=format&fit=crop" alt="Palm trees swaying against a clear sky" loading="lazy" class="w-full h-full object-cover" />
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews / Social proof -->
+<section class="py-28 bg-sand" id="reviews">
+  <div class="max-w-wrap mx-auto px-6 sm:px-8">
+    <div class="text-center max-w-[620px] mx-auto mb-16 rv">
+      <span class="eyebrow">Guest Words</span>
+      <h2 class="text-[clamp(32px,4.4vw,56px)] font-medium mt-3">Loved by those who <em class="italic text-teal">found us</em></h2>
+      <div class="flex items-center justify-center gap-2 mt-5 text-sm text-muted">
+        <span class="flex text-terra" aria-hidden="true">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg>
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg>
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg>
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg>
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg>
+        </span>
+        <strong class="text-ink font-medium">4.9 / 5</strong> · based on 120+ verified guest stays
+      </div>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6 stagger">
+      <figure class="bg-cream border border-line p-9">
+        <div class="flex text-terra mb-4" aria-label="5 out of 5 stars">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg><svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg><svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg><svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg><svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg>
+        </div>
+        <blockquote class="font-serif italic text-[20px] leading-snug text-ink mb-6">“We woke to the sound of the sea every morning. The balcony, the breakfast, the quiet — exactly the escape we needed.”</blockquote>
+        <figcaption class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-full bg-teal-deep text-gold font-serif flex items-center justify-center text-lg">A</span>
+          <span><span class="block text-sm text-ink">Anya &amp; Reza</span><span class="block text-xs text-muted">Jakarta · stayed March 2026</span></span>
+        </figcaption>
+      </figure>
+      <figure class="bg-cream border border-line p-9">
+        <div class="flex text-terra mb-4" aria-label="5 out of 5 stars">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg><svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg><svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg><svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg><svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg>
+        </div>
+        <blockquote class="font-serif italic text-[20px] leading-snug text-ink mb-6">“We held our wedding in the function hall with the sea behind us. The team treated our family like their own. Unforgettable.”</blockquote>
+        <figcaption class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-full bg-teal-deep text-gold font-serif flex items-center justify-center text-lg">M</span>
+          <span><span class="block text-sm text-ink">Maria L.</span><span class="block text-xs text-muted">Manado · stayed January 2026</span></span>
+        </figcaption>
+      </figure>
+      <figure class="bg-cream border border-line p-9">
+        <div class="flex text-terra mb-4" aria-label="5 out of 5 stars">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg><svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg><svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg><svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg><svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg>
+        </div>
+        <blockquote class="font-serif italic text-[20px] leading-snug text-ink mb-6">“A real find on the road to Tulap. Spotless room, warm hosts, and the most peaceful beach I've had to myself in years.”</blockquote>
+        <figcaption class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-full bg-teal-deep text-gold font-serif flex items-center justify-center text-lg">T</span>
+          <span><span class="block text-sm text-ink">Thomas K.</span><span class="block text-xs text-muted">Singapore · stayed February 2026</span></span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Location -->
+<section class="pb-28 md:pb-32 pt-4" id="location">
+  <div class="max-w-wrap mx-auto px-6 sm:px-8">
+    <div class="grid lg:grid-cols-2 bg-teal-deep text-white rv">
+      <div class="p-10 sm:p-14 lg:p-16">
+        <span class="eyebrow !text-gold">Finding Us</span>
+        <h2 class="text-[clamp(30px,4vw,50px)] font-medium mt-3 mb-6">On the road to <em class="italic text-gold">Tulap Beach</em></h2>
+        <p class="text-white/80 mb-6 max-w-[420px]">De Bougenville sits on the coastal trans-road in Kombi, an easy drive from Manado along the eastern shore of Minahasa.</p>
+        <ul class="mt-6">
+          <li class="py-3.5 border-b border-white/15 text-sm flex justify-between gap-5"><span class="text-gold tracking-[.04em]">Address</span><span class="text-white/85 text-right">Jl. Raya Trans No.100, Pantai Tulap, Kombi, Minahasa</span></li>
+          <li class="py-3.5 border-b border-white/15 text-sm flex justify-between gap-5"><span class="text-gold tracking-[.04em]">Region</span><span class="text-white/85 text-right">North Sulawesi 95684, Indonesia</span></li>
+          <li class="py-3.5 border-b border-white/15 text-sm flex justify-between gap-5"><span class="text-gold tracking-[.04em]">From Manado / Airport</span><span class="text-white/85 text-right">± 1.5 hours by car (Sam Ratulangi)</span></li>
+          <li class="py-3.5 border-b border-white/15 text-sm flex justify-between gap-5"><span class="text-gold tracking-[.04em]">Nearby</span><span class="text-white/85 text-right">Mount Lokon · Kema · East Minahasa coast</span></li>
+        </ul>
+        <a href="https://www.google.com/maps/search/?api=1&query=Pantai+Tulap+Kombi+Minahasa+North+Sulawesi" target="_blank" rel="noopener" class="btn text-white border-white/50 hover:bg-white hover:text-teal-deep mt-7">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-6.3 7-11a7 7 0 10-14 0c0 4.7 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          Open in Maps
+        </a>
+      </div>
+      <div class="relative min-h-[320px] lg:min-h-[480px]">
+        <img src="https://images.unsplash.com/photo-1559827260-dc66d52bef19?w=1100&q=80&auto=format&fit=crop" alt="Coastline near Tulap Beach from above" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
+        <span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-full bg-terra text-white text-[11px] tracking-[.16em] uppercase px-5 py-2.5 whitespace-nowrap shadow-[0_10px_30px_rgba(0,0,0,.35)] after:content-[''] after:absolute after:-bottom-[7px] after:left-1/2 after:-translate-x-1/2 after:border-[7px] after:border-transparent after:border-t-terra after:border-b-0">De Bougenville Resort</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Reserve -->
+<section class="py-28 md:py-32 bg-sand" id="reserve">
+  <div class="max-w-wrap mx-auto px-6 sm:px-8 grid lg:grid-cols-[1fr_1fr] gap-14 lg:gap-20 items-center">
+    <div class="rv">
+      <span class="eyebrow">Reservations</span>
+      <h2 class="text-[clamp(36px,5vw,68px)] font-medium mt-4 mb-4">Your room is <em class="italic text-teal">waiting</em></h2>
+      <p class="text-muted max-w-[440px] mb-8">Send us your dates and we'll confirm availability personally — usually within the hour. No accounts, no fees, just a direct message.</p>
+      <ul class="space-y-3 text-sm text-muted">
+        <li class="flex items-center gap-3"><svg class="w-5 h-5 text-teal" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Free cancellation up to 48 hours before arrival</li>
+        <li class="flex items-center gap-3"><svg class="w-5 h-5 text-teal" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Best-rate guarantee when you book direct</li>
+        <li class="flex items-center gap-3"><svg class="w-5 h-5 text-teal" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Breakfast for two included with every stay</li>
+      </ul>
+    </div>
+
+    <form id="bookForm" class="bg-cream border border-line p-8 sm:p-10 shadow-[0_30px_70px_-40px_rgba(20,40,38,.4)] rv">
+      <div class="grid sm:grid-cols-2 gap-5">
+        <label class="flex flex-col gap-2">
+          <span class="eyebrow !tracking-[.2em]">Check-in</span>
+          <input type="date" name="checkin" id="bf-in" required class="border border-line bg-cream px-4 py-3 text-sm text-ink outline-none focus:border-teal" />
+        </label>
+        <label class="flex flex-col gap-2">
+          <span class="eyebrow !tracking-[.2em]">Check-out</span>
+          <input type="date" name="checkout" id="bf-out" required class="border border-line bg-cream px-4 py-3 text-sm text-ink outline-none focus:border-teal" />
+        </label>
+        <label class="flex flex-col gap-2">
+          <span class="eyebrow !tracking-[.2em]">Guests</span>
+          <select name="guests" id="bf-guests" class="border border-line bg-cream px-4 py-3 text-sm text-ink outline-none focus:border-teal">
+            <option>1 guest</option><option selected>2 guests</option><option>3 guests</option><option>4 guests</option><option>5+ guests</option>
+          </select>
+        </label>
+        <label class="flex flex-col gap-2">
+          <span class="eyebrow !tracking-[.2em]">Your name</span>
+          <input type="text" name="name" id="bf-name" autocomplete="name" placeholder="Jane Doe" class="border border-line bg-cream px-4 py-3 text-sm text-ink outline-none focus:border-teal placeholder:text-muted/60" />
+        </label>
+      </div>
+      <label class="flex flex-col gap-2 mt-5">
+        <span class="eyebrow !tracking-[.2em]">Message <span class="normal-case tracking-normal text-muted/70">(optional)</span></span>
+        <textarea name="message" id="bf-msg" rows="3" placeholder="Anniversary stay, late arrival, dietary notes…" class="border border-line bg-cream px-4 py-3 text-sm text-ink outline-none focus:border-teal placeholder:text-muted/60 resize-none"></textarea>
+      </label>
+      <p id="bf-error" role="alert" class="text-sm text-[#c0392b] mt-3 hidden"></p>
+      <button type="submit" class="btn btn-solid w-full mt-6">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24z"/></svg>
+        Send Reservation Request
+      </button>
+      <p class="text-center text-xs text-muted mt-4">Opens WhatsApp with your details pre-filled · we reply personally.</p>
+      <div class="flex items-center gap-3 my-5 text-xs text-muted/70"><span class="flex-1 h-px bg-line"></span>or<span class="flex-1 h-px bg-line"></span></div>
+      <a href="https://instagram.com/debougenvilleresort" target="_blank" rel="noopener" class="btn text-teal border-teal hover:bg-teal hover:text-white w-full">Message us on Instagram</a>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer class="bg-teal-deep text-white/70 pt-20 pb-9">
+  <div class="max-w-wrap mx-auto px-6 sm:px-8">
+    <div class="grid md:grid-cols-[1.4fr_1fr_1fr] gap-12 pb-12 border-b border-white/12">
+      <div>
+        <div class="font-serif text-3xl text-white mb-4">De Bougenville</div>
+        <p class="text-sm max-w-sm">An exclusive beachfront boutique resort beside the Maluku Sea — Pantai Tulap, Kombi, Minahasa, North Sulawesi.</p>
+      </div>
+      <div>
+        <h4 class="font-sans text-[11px] tracking-[.22em] uppercase text-gold mb-4 font-normal">Visit</h4>
+        <p class="text-sm mb-2">Jl. Raya Trans No.100</p>
+        <p class="text-sm mb-2">Pantai Tulap, Kombi</p>
+        <p class="text-sm">Minahasa, North Sulawesi 95684</p>
+      </div>
+      <div>
+        <h4 class="font-sans text-[11px] tracking-[.22em] uppercase text-gold mb-4 font-normal">Connect</h4>
+        <a href="https://wa.me/628999441177" class="block text-sm mb-2 hover:text-white transition-colors">WhatsApp · +62 899 944 1177</a>
+        <a href="https://instagram.com/debougenvilleresort" class="block text-sm mb-2 hover:text-white transition-colors">Instagram</a>
+        <a href="https://tiktok.com/@debougenvilleresort" class="block text-sm hover:text-white transition-colors">TikTok</a>
+      </div>
+    </div>
+    <div class="pt-7 flex flex-col sm:flex-row justify-between gap-3 text-xs">
+      <span>© 2026 De Bougenville Beachfront Boutique Resort</span>
+      <span>Pantai Tulap · Kombi · North Sulawesi</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <button id="lbClose" class="absolute top-5 right-6 text-white/80 hover:text-white text-3xl leading-none" aria-label="Close image">&times;</button>
+  <img id="lbImg" src="" alt="" />
+</div>
+
+<script>
+  // Nav scroll state
+  const nav = document.getElementById('nav'), logo = document.getElementById('logo');
+  const navWraps = document.querySelectorAll('[data-nav] .nav-link');
+  function onScroll(){
+    const s = scrollY > 60;
+    nav.classList.toggle('bg-cream/95', s);
+    nav.classList.toggle('backdrop-blur', s);
+    nav.classList.toggle('shadow-[0_1px_0_#d8cdbc]', s);
+    nav.classList.toggle('py-3.5', s);
+    nav.classList.toggle('py-5', !s);
+    logo.classList.toggle('text-teal-deep', s);
+    logo.classList.toggle('text-white', !s);
+    navWraps.forEach(a => { a.classList.toggle('text-ink', s); a.classList.toggle('text-white', !s); });
+    const cta = nav.querySelector('.nav-cta');
+    cta.classList.toggle('text-teal', s); cta.classList.toggle('border-teal', s);
+    cta.classList.toggle('text-white', !s); cta.classList.toggle('border-white/60', !s);
+  }
+  addEventListener('scroll', onScroll, { passive:true }); onScroll();
+
+  // Mobile menu
+  const burger = document.getElementById('burger'), menu = document.getElementById('mobileMenu');
+  function toggleMenu(open){
+    menu.classList.toggle('hidden', !open); menu.classList.toggle('flex', open);
+    burger.setAttribute('aria-expanded', open); document.body.style.overflow = open ? 'hidden' : '';
+  }
+  burger.onclick = () => toggleMenu(menu.classList.contains('hidden'));
+  menu.querySelectorAll('a').forEach(a => a.onclick = () => toggleMenu(false));
+
+  // Reveal on scroll (respects reduced motion via CSS)
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold:.15 });
+  document.querySelectorAll('.rv, .stagger').forEach(el => io.observe(el));
+
+  // Date defaults: min = today; checkout follows checkin
+  const today = new Date().toISOString().split('T')[0];
+  document.querySelectorAll('input[type=date]').forEach(d => d.min = today);
+  function linkDates(inEl, outEl){
+    inEl.addEventListener('change', () => {
+      outEl.min = inEl.value || today;
+      if (outEl.value && outEl.value <= inEl.value){
+        const n = new Date(inEl.value); n.setDate(n.getDate()+1);
+        outEl.value = n.toISOString().split('T')[0];
+      }
+    });
+  }
+  linkDates(document.getElementById('qb-in'), document.getElementById('qb-out'));
+  linkDates(document.getElementById('bf-in'), document.getElementById('bf-out'));
+
+  // Build WhatsApp message
+  const WA = '628999441177';
+  function waLink(d){
+    let t = `Hello De Bougenville, I'd like to request a stay.%0A%0A`;
+    t += `Check-in: ${d.checkin || '—'}%0ACheck-out: ${d.checkout || '—'}%0AGuests: ${d.guests || '—'}`;
+    if (d.name) t += `%0AName: ${encodeURIComponent(d.name)}`;
+    if (d.message) t += `%0ANote: ${encodeURIComponent(d.message)}`;
+    return `https://wa.me/${WA}?text=${t}`;
+  }
+
+  // Quick booking bar
+  document.getElementById('quickBook').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target;
+    window.open(waLink({ checkin:f.checkin.value, checkout:f.checkout.value, guests:f.guests.value }), '_blank', 'noopener');
+  });
+
+  // Full booking form (with validation)
+  const bf = document.getElementById('bookForm'), bfErr = document.getElementById('bf-error');
+  bf.addEventListener('submit', e => {
+    e.preventDefault();
+    const f = e.target;
+    bfErr.classList.add('hidden');
+    if (!f.checkin.value || !f.checkout.value){ showErr('Please choose your check-in and check-out dates.'); return; }
+    if (f.checkout.value <= f.checkin.value){ showErr('Check-out must be after check-in.'); return; }
+    window.open(waLink({ checkin:f.checkin.value, checkout:f.checkout.value, guests:f.guests.value, name:f.name.value, message:f.message.value }), '_blank', 'noopener');
+  });
+  function showErr(m){ bfErr.textContent = m; bfErr.classList.remove('hidden'); }
+
+  // Lightbox
+  const lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg'), lbClose = document.getElementById('lbClose');
+  let lastFocus = null;
+  document.querySelectorAll('.gal-item').forEach(b => b.addEventListener('click', () => {
+    lastFocus = b; lbImg.src = b.dataset.full;
+    lbImg.alt = b.querySelector('img').alt;
+    lb.classList.add('open'); document.body.style.overflow = 'hidden'; lbClose.focus();
+  }));
+  function closeLb(){ lb.classList.remove('open'); document.body.style.overflow = ''; lbImg.src = ''; if (lastFocus) lastFocus.focus(); }
+  lbClose.onclick = closeLb;
+  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape'){ if (lb.classList.contains('open')) closeLb(); if (!menu.classList.contains('hidden')) toggleMenu(false); } });
+</script>
+</body>
+</html>
