@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cortex — Your second brain, finally connected</title>
+<meta name="description" content="Cortex is the AI second brain that captures everything you read, write, and think — then connects the dots so you never lose an idea again." />
+<meta name="theme-color" content="#0a0e1a" />
+<meta property="og:title" content="Cortex — Your second brain, finally connected" />
+<meta property="og:description" content="Capture anything. Ask anything. Cortex connects every note, link, and thought with AI." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          base:    '#0a0e1a',
+          surface: '#11162a',
+          'surface-2': '#161c34',
+          line:    '#243049',
+          ink:     '#f6f8ff',
+          muted:   '#9aa6c4',
+          'muted-2': '#6b769a',
+          indigo:  '#6d5cff',
+          'indigo-2': '#8b7bff',
+          cyan:    '#28e0d4',
+          green:   '#22c55e',
+        },
+        fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+        maxWidth: { wrap: '1180px' },
+      }
+    }
+  }
+</script>
+
+<style>
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;background:#0a0e1a;color:#f6f8ff;-webkit-font-smoothing:antialiased;line-height:1.65}
+  ::selection{background:rgba(109,92,255,.35)}
+
+  a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #28e0d4;outline-offset:3px;border-radius:6px}
+
+  .glow-text{text-shadow:0 0 24px rgba(109,92,255,.5)}
+  .grad{background:linear-gradient(110deg,#8b7bff 0%,#28e0d4 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:500;font-size:15px;
+       padding:13px 24px;border-radius:12px;transition:all .25s cubic-bezier(.2,.7,.2,1);cursor:pointer;min-height:48px}
+  .btn-primary{background:linear-gradient(110deg,#6d5cff,#28e0d4);color:#06080f;font-weight:600;
+       box-shadow:0 8px 30px -8px rgba(109,92,255,.7)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 40px -8px rgba(40,224,212,.6)}
+  .btn-ghost{background:rgba(255,255,255,.04);color:#f6f8ff;border:1px solid #243049}
+  .btn-ghost:hover{background:rgba(255,255,255,.08);border-color:#6d5cff;transform:translateY(-2px)}
+
+  .card{background:linear-gradient(180deg,rgba(22,28,52,.9),rgba(17,22,42,.7));border:1px solid #243049;border-radius:18px;
+        transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s}
+  .card:hover{transform:translateY(-5px);border-color:rgba(109,92,255,.6);box-shadow:0 20px 50px -24px rgba(109,92,255,.6)}
+
+  .ring-soft{box-shadow:0 0 0 1px #243049, 0 30px 80px -40px rgba(109,92,255,.6)}
+
+  /* aurora blobs */
+  .aurora{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;pointer-events:none}
+
+  /* grid backdrop */
+  .gridbg{background-image:linear-gradient(rgba(109,92,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(109,92,255,.07) 1px,transparent 1px);background-size:46px 46px;
+    -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 0%,#000 40%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 50% 0%,#000 40%,transparent 75%)}
+
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .stagger>*{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+  .stagger.in>*{opacity:1;transform:none}
+  .stagger.in>*:nth-child(2){transition-delay:.07s}.stagger.in>*:nth-child(3){transition-delay:.14s}
+  .stagger.in>*:nth-child(4){transition-delay:.21s}.stagger.in>*:nth-child(5){transition-delay:.28s}.stagger.in>*:nth-child(6){transition-delay:.35s}
+
+  .marquee{display:flex;gap:64px;animation:scroll 26s linear infinite;width:max-content}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+    .rv,.stagger>*{opacity:1!important;transform:none!important}
+  }
+</style>
+</head>
+<body class="dark">
+
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-indigo focus:text-base focus:px-4 focus:py-2 focus:rounded-lg focus:text-sm">Skip to content</a>
+
+<!-- Nav -->
+<nav id="nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+  <div class="max-w-wrap mx-auto px-5 sm:px-8 h-[68px] flex items-center justify-between">
+    <a href="#main" class="flex items-center gap-2.5 font-semibold text-[19px] tracking-tight">
+      <span class="w-8 h-8 rounded-lg grid place-items-center" style="background:linear-gradient(135deg,#6d5cff,#28e0d4)">
+        <svg class="w-5 h-5 text-base" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3a4 4 0 00-4 4 4 4 0 00-2 7 3.5 3.5 0 002 6 3 3 0 004 1 3 3 0 004-1 3.5 3.5 0 002-6 4 4 0 00-2-7 4 4 0 00-4-4z"/><path stroke-linecap="round" d="M12 7v12M9 10h6M9 14h6"/></svg>
+      </span>
+      Cortex
+    </a>
+    <div class="hidden md:flex items-center gap-8 text-sm text-muted">
+      <a href="#features" class="hover:text-ink transition-colors">Features</a>
+      <a href="#how" class="hover:text-ink transition-colors">How it works</a>
+      <a href="#pricing" class="hover:text-ink transition-colors">Pricing</a>
+      <a href="#testimonials" class="hover:text-ink transition-colors">Loved by</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="#" class="hidden sm:inline text-sm text-muted hover:text-ink transition-colors">Sign in</a>
+      <a href="#pricing" class="btn btn-primary !py-2.5 !px-5 !text-sm !min-h-0">Start free</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- Hero -->
+<header class="relative overflow-hidden pt-36 pb-24 text-center">
+  <div class="aurora w-[520px] h-[520px] -top-40 -left-28" style="background:#6d5cff"></div>
+  <div class="aurora w-[460px] h-[460px] -top-32 right-0" style="background:#28e0d4;opacity:.35"></div>
+  <div class="absolute inset-0 gridbg"></div>
+
+  <div class="relative max-w-wrap mx-auto px-5 sm:px-8">
+    <a href="#how" class="inline-flex items-center gap-2 text-xs font-medium text-muted bg-white/5 border border-line rounded-full pl-1.5 pr-3.5 py-1.5 mb-7 hover:border-indigo transition-colors">
+      <span class="bg-gradient-to-r from-indigo to-cyan text-base text-[10px] font-bold px-2 py-0.5 rounded-full">NEW</span>
+      Cortex 2.0 — now with semantic graph search
+      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+    </a>
+
+    <h1 class="text-[clamp(40px,7vw,80px)] font-extrabold leading-[1.04] tracking-[-.03em] max-w-4xl mx-auto">
+      Your second brain,<br><span class="grad glow-text">finally connected</span>
+    </h1>
+    <p class="text-lg text-muted max-w-xl mx-auto mt-6">
+      Cortex captures everything you read, write, and think — then uses AI to link your notes, highlights, and ideas into one searchable mind. Ask it anything.
+    </p>
+
+    <div class="flex flex-wrap items-center justify-center gap-4 mt-9">
+      <a href="#pricing" class="btn btn-primary">Start free — no card needed</a>
+      <a href="#how" class="btn btn-ghost">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        Watch 90-sec demo
+      </a>
+    </div>
+    <p class="text-xs text-muted-2 mt-5">Free forever for 200 notes · 14-day Pro trial · Cancel anytime</p>
+
+    <!-- Product mock -->
+    <div class="relative mt-16 max-w-4xl mx-auto rv">
+      <div class="ring-soft rounded-2xl overflow-hidden bg-surface">
+        <div class="flex items-center gap-1.5 px-4 h-10 border-b border-line bg-surface-2">
+          <span class="w-3 h-3 rounded-full bg-[#ff5f57]"></span><span class="w-3 h-3 rounded-full bg-[#febc2e]"></span><span class="w-3 h-3 rounded-full bg-[#28c840]"></span>
+          <div class="ml-3 flex-1 h-5 rounded-md bg-base/60 border border-line max-w-xs flex items-center px-2 gap-1.5">
+            <svg class="w-3 h-3 text-muted-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M21 21l-4-4"/></svg>
+            <span class="text-[10px] text-muted-2">Ask your brain anything…</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-[180px_1fr] min-h-[300px] text-left">
+          <aside class="border-r border-line p-4 hidden sm:block">
+            <div class="text-[10px] uppercase tracking-wider text-muted-2 mb-3">Spaces</div>
+            <div class="space-y-1.5">
+              <div class="flex items-center gap-2 text-sm bg-indigo/15 text-indigo-2 rounded-lg px-2.5 py-1.5"><span class="w-1.5 h-1.5 rounded-full bg-indigo-2"></span>Research</div>
+              <div class="flex items-center gap-2 text-sm text-muted px-2.5 py-1.5"><span class="w-1.5 h-1.5 rounded-full bg-cyan"></span>Reading list</div>
+              <div class="flex items-center gap-2 text-sm text-muted px-2.5 py-1.5"><span class="w-1.5 h-1.5 rounded-full bg-green"></span>Ideas</div>
+              <div class="flex items-center gap-2 text-sm text-muted px-2.5 py-1.5"><span class="w-1.5 h-1.5 rounded-full bg-muted-2"></span>Daily notes</div>
+            </div>
+          </aside>
+          <div class="p-5">
+            <div class="inline-flex items-center gap-2 text-xs text-cyan bg-cyan/10 rounded-full px-3 py-1 mb-4">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m9-16l1.5 3.5L22 8l-3.5 1.5L17 13l-1.5-3.5L12 8l3.5-1.5z"/></svg>
+              Cortex found 7 connected notes
+            </div>
+            <p class="text-sm text-muted mb-3">You asked: <span class="text-ink">“What did I conclude about spaced repetition?”</span></p>
+            <div class="space-y-2.5">
+              <div class="card !rounded-xl p-3"><div class="text-sm text-ink">Spaced repetition beats re-reading 3×</div><div class="text-xs text-muted-2 mt-0.5">from “Make It Stick” · highlighted Apr 12</div></div>
+              <div class="card !rounded-xl p-3"><div class="text-sm text-ink">My Anki workflow → 20 cards/day cap</div><div class="text-xs text-muted-2 mt-0.5">Daily note · Mar 30</div></div>
+              <div class="card !rounded-xl p-3 border-dashed"><div class="text-sm text-indigo-2">+ 5 more linked across 2 spaces</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Logo marquee / social proof -->
+<section class="py-12 border-y border-line/60 overflow-hidden">
+  <p class="text-center text-xs uppercase tracking-[.2em] text-muted-2 mb-7">Trusted by 40,000+ thinkers at</p>
+  <div class="relative max-w-wrap mx-auto px-5" style="-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)">
+    <div class="marquee text-muted/70 font-semibold text-xl tracking-tight">
+      <span>Notion</span><span>Linear</span><span>Vercel</span><span>Figma</span><span>Stripe</span><span>Loom</span><span>Retool</span>
+      <span>Notion</span><span>Linear</span><span>Vercel</span><span>Figma</span><span>Stripe</span><span>Loom</span><span>Retool</span>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="py-16">
+  <div class="max-w-wrap mx-auto px-5 sm:px-8 grid grid-cols-2 lg:grid-cols-4 gap-6 stagger text-center">
+    <div class="card p-7"><div class="text-4xl font-extrabold grad">40k+</div><div class="text-sm text-muted mt-1">active minds</div></div>
+    <div class="card p-7"><div class="text-4xl font-extrabold grad">12M</div><div class="text-sm text-muted mt-1">notes connected</div></div>
+    <div class="card p-7"><div class="text-4xl font-extrabold grad">0.3s</div><div class="text-sm text-muted mt-1">avg. answer time</div></div>
+    <div class="card p-7"><div class="text-4xl font-extrabold grad">4.9★</div><div class="text-sm text-muted mt-1">on Product Hunt</div></div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="py-24" id="features">
+  <div class="max-w-wrap mx-auto px-5 sm:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-16 rv">
+      <span class="text-sm font-semibold text-cyan uppercase tracking-[.16em]">Why Cortex</span>
+      <h2 class="text-[clamp(30px,4.5vw,48px)] font-extrabold tracking-[-.02em] mt-3">Notes are easy. <span class="grad">Connections are hard.</span></h2>
+      <p class="text-muted mt-4">Most apps store your thoughts in folders that go stale. Cortex actively links them — so the right idea finds you at the right moment.</p>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 stagger">
+      <article class="card p-8">
+        <span class="inline-grid place-items-center w-12 h-12 rounded-xl bg-indigo/15 text-indigo-2 mb-5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path stroke-linecap="round" d="M7.7 7.7l3 8M16.3 7.7l-3 8M8 6h8"/></svg>
+        </span>
+        <h3 class="text-xl font-semibold mb-2">Auto-linking graph</h3>
+        <p class="text-sm text-muted">Every note is embedded and connected by meaning, not just tags. Watch your knowledge graph grow as you think.</p>
+      </article>
+      <article class="card p-8">
+        <span class="inline-grid place-items-center w-12 h-12 rounded-xl bg-cyan/15 text-cyan mb-5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 9h8M8 13h5m-7 7l-3 1 1-4A8.5 8.5 0 1121 11a8.5 8.5 0 01-13 7z"/></svg>
+        </span>
+        <h3 class="text-xl font-semibold mb-2">Ask, don't search</h3>
+        <p class="text-sm text-muted">Chat with your whole library. Cortex answers in your own words and cites the exact notes it drew from.</p>
+      </article>
+      <article class="card p-8">
+        <span class="inline-grid place-items-center w-12 h-12 rounded-xl bg-green/15 text-green mb-5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7l5-3 6 3 5-3v13l-5 3-6-3-5 3z"/><path stroke-linecap="round" d="M9 4v13m6-10v13"/></svg>
+        </span>
+        <h3 class="text-xl font-semibold mb-2">Capture anywhere</h3>
+        <p class="text-sm text-muted">Web clipper, mobile share sheet, email-in, and Kindle sync. If you read it, Cortex remembers it.</p>
+      </article>
+      <article class="card p-8">
+        <span class="inline-grid place-items-center w-12 h-12 rounded-xl bg-indigo/15 text-indigo-2 mb-5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6l2.1 2.1m0-12.8l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.5"/></svg>
+        </span>
+        <h3 class="text-xl font-semibold mb-2">Daily resurfacing</h3>
+        <p class="text-sm text-muted">A gentle morning digest brings back forgotten highlights right when they're relevant to today's work.</p>
+      </article>
+      <article class="card p-8">
+        <span class="inline-grid place-items-center w-12 h-12 rounded-xl bg-cyan/15 text-cyan mb-5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path stroke-linecap="round" d="M3 9h18M8 4v16"/></svg>
+        </span>
+        <h3 class="text-xl font-semibold mb-2">Works with your stack</h3>
+        <p class="text-sm text-muted">Two-way sync with Notion, Obsidian, Readwise, and Google Docs. No lock-in, ever — export anytime.</p>
+      </article>
+      <article class="card p-8">
+        <span class="inline-grid place-items-center w-12 h-12 rounded-xl bg-green/15 text-green mb-5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4"/></svg>
+        </span>
+        <h3 class="text-xl font-semibold mb-2">Private by design</h3>
+        <p class="text-sm text-muted">End-to-end encrypted. Your notes train only your brain — never a shared model. SOC 2 Type II.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="py-24 relative overflow-hidden" id="how">
+  <div class="aurora w-[480px] h-[480px] top-20 left-1/2 -translate-x-1/2" style="background:#6d5cff;opacity:.18"></div>
+  <div class="relative max-w-wrap mx-auto px-5 sm:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-16 rv">
+      <span class="text-sm font-semibold text-cyan uppercase tracking-[.16em]">How it works</span>
+      <h2 class="text-[clamp(30px,4.5vw,48px)] font-extrabold tracking-[-.02em] mt-3">From scattered to <span class="grad">connected</span> in three steps</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6 stagger">
+      <div class="card p-8 relative">
+        <span class="text-6xl font-extrabold text-line absolute top-4 right-6">01</span>
+        <h3 class="text-xl font-semibold mb-2 mt-2">Capture</h3>
+        <p class="text-sm text-muted">Clip articles, drop notes, sync highlights. One inbox for everything that catches your attention.</p>
+      </div>
+      <div class="card p-8 relative">
+        <span class="text-6xl font-extrabold text-line absolute top-4 right-6">02</span>
+        <h3 class="text-xl font-semibold mb-2 mt-2">Connect</h3>
+        <p class="text-sm text-muted">Cortex reads each item, embeds it, and weaves links to everything related across your whole library.</p>
+      </div>
+      <div class="card p-8 relative">
+        <span class="text-6xl font-extrabold text-line absolute top-4 right-6">03</span>
+        <h3 class="text-xl font-semibold mb-2 mt-2">Recall</h3>
+        <p class="text-sm text-muted">Ask in plain language. Get answers grounded in your own thinking, with sources you can trust.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section class="py-24" id="pricing">
+  <div class="max-w-wrap mx-auto px-5 sm:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-14 rv">
+      <span class="text-sm font-semibold text-cyan uppercase tracking-[.16em]">Pricing</span>
+      <h2 class="text-[clamp(30px,4.5vw,48px)] font-extrabold tracking-[-.02em] mt-3">Start free. <span class="grad">Upgrade when it clicks.</span></h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto stagger items-stretch">
+      <div class="card p-8 flex flex-col">
+        <h3 class="text-lg font-semibold">Free</h3>
+        <div class="mt-3 mb-1"><span class="text-4xl font-extrabold">$0</span><span class="text-muted text-sm">/forever</span></div>
+        <p class="text-sm text-muted mb-6">For getting a feel of your second brain.</p>
+        <ul class="space-y-3 text-sm text-muted flex-1">
+          <li class="flex gap-2.5"><svg class="w-5 h-5 text-green shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Up to 200 notes</li>
+          <li class="flex gap-2.5"><svg class="w-5 h-5 text-green shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Web clipper</li>
+          <li class="flex gap-2.5"><svg class="w-5 h-5 text-green shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>50 AI questions / mo</li>
+        </ul>
+        <a href="#" class="btn btn-ghost w-full mt-7">Get started</a>
+      </div>
+      <div class="card p-8 flex flex-col relative !border-indigo/70" style="box-shadow:0 30px 80px -30px rgba(109,92,255,.7)">
+        <span class="absolute -top-3 left-1/2 -translate-x-1/2 text-xs font-semibold bg-gradient-to-r from-indigo to-cyan text-base px-3 py-1 rounded-full">Most popular</span>
+        <h3 class="text-lg font-semibold">Pro</h3>
+        <div class="mt-3 mb-1"><span class="text-4xl font-extrabold">$12</span><span class="text-muted text-sm">/month</span></div>
+        <p class="text-sm text-muted mb-6">For serious thinkers and builders.</p>
+        <ul class="space-y-3 text-sm text-muted flex-1">
+          <li class="flex gap-2.5"><svg class="w-5 h-5 text-green shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Unlimited notes &amp; spaces</li>
+          <li class="flex gap-2.5"><svg class="w-5 h-5 text-green shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Unlimited AI questions</li>
+          <li class="flex gap-2.5"><svg class="w-5 h-5 text-green shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Semantic graph search</li>
+          <li class="flex gap-2.5"><svg class="w-5 h-5 text-green shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>All integrations</li>
+        </ul>
+        <a href="#" class="btn btn-primary w-full mt-7">Start 14-day trial</a>
+      </div>
+      <div class="card p-8 flex flex-col">
+        <h3 class="text-lg font-semibold">Team</h3>
+        <div class="mt-3 mb-1"><span class="text-4xl font-extrabold">$29</span><span class="text-muted text-sm">/user/mo</span></div>
+        <p class="text-sm text-muted mb-6">Shared brains for whole teams.</p>
+        <ul class="space-y-3 text-sm text-muted flex-1">
+          <li class="flex gap-2.5"><svg class="w-5 h-5 text-green shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Everything in Pro</li>
+          <li class="flex gap-2.5"><svg class="w-5 h-5 text-green shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Shared team spaces</li>
+          <li class="flex gap-2.5"><svg class="w-5 h-5 text-green shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>SSO &amp; SOC 2</li>
+          <li class="flex gap-2.5"><svg class="w-5 h-5 text-green shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Priority support</li>
+        </ul>
+        <a href="#" class="btn btn-ghost w-full mt-7">Contact sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="py-24 bg-surface/40 border-y border-line/60" id="testimonials">
+  <div class="max-w-wrap mx-auto px-5 sm:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-14 rv">
+      <span class="text-sm font-semibold text-cyan uppercase tracking-[.16em]">Loved by</span>
+      <h2 class="text-[clamp(30px,4.5vw,48px)] font-extrabold tracking-[-.02em] mt-3">The brain people <span class="grad">won't shut up about</span></h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6 stagger">
+      <figure class="card p-7">
+        <div class="flex text-cyan mb-4" aria-label="5 stars">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg><svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg><svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg><svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg><svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg>
+        </div>
+        <blockquote class="text-[15px] text-ink/90 mb-5">“I've tried every notes app. Cortex is the first one that actually <em class="text-cyan not-italic font-medium">answers</em> instead of just storing. It surfaced a quote I forgot I saved two years ago.”</blockquote>
+        <figcaption class="flex items-center gap-3"><span class="w-9 h-9 rounded-full grid place-items-center font-semibold text-base" style="background:linear-gradient(135deg,#6d5cff,#28e0d4)">D</span><span><span class="block text-sm font-medium">Dana Okafor</span><span class="block text-xs text-muted-2">PhD researcher</span></span></figcaption>
+      </figure>
+      <figure class="card p-7">
+        <div class="flex text-cyan mb-4" aria-label="5 stars">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg><svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg><svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg><svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg><svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg>
+        </div>
+        <blockquote class="text-[15px] text-ink/90 mb-5">“It feels like having a conversation with my past self. Our whole team's research finally lives in one place we can actually query.”</blockquote>
+        <figcaption class="flex items-center gap-3"><span class="w-9 h-9 rounded-full grid place-items-center font-semibold text-base" style="background:linear-gradient(135deg,#28e0d4,#22c55e)">J</span><span><span class="block text-sm font-medium">Jules Park</span><span class="block text-xs text-muted-2">Product lead, Linear</span></span></figcaption>
+      </figure>
+      <figure class="card p-7">
+        <div class="flex text-cyan mb-4" aria-label="5 stars">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg><svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg><svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg><svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg><svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M10 1l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9 4.8 17.1l1-5.8L1.5 7.2l5.9-.9z"/></svg>
+        </div>
+        <blockquote class="text-[15px] text-ink/90 mb-5">“The daily resurfacing is quietly genius. Old highlights show up exactly when I'm writing about the topic. Worth it for that alone.”</blockquote>
+        <figcaption class="flex items-center gap-3"><span class="w-9 h-9 rounded-full grid place-items-center font-semibold text-base" style="background:linear-gradient(135deg,#8b7bff,#6d5cff)">M</span><span><span class="block text-sm font-medium">Marco Velez</span><span class="block text-xs text-muted-2">Newsletter writer</span></span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="py-28 relative overflow-hidden">
+  <div class="aurora w-[600px] h-[600px] -bottom-60 left-1/2 -translate-x-1/2" style="background:#6d5cff;opacity:.28"></div>
+  <div class="relative max-w-2xl mx-auto px-5 text-center rv">
+    <h2 class="text-[clamp(32px,5vw,56px)] font-extrabold tracking-[-.02em]">Stop losing your <span class="grad glow-text">best ideas</span></h2>
+    <p class="text-muted text-lg mt-5">Join 40,000 people who finally trust their memory. Free to start — your brain will thank you.</p>
+    <div class="flex flex-wrap justify-center gap-4 mt-9">
+      <a href="#" class="btn btn-primary">Build your second brain</a>
+      <a href="#features" class="btn btn-ghost">See features</a>
+    </div>
+    <p class="text-xs text-muted-2 mt-5">No credit card · 2-minute setup · Export anytime</p>
+  </div>
+</section>
+
+</main>
+
+<!-- Footer -->
+<footer class="border-t border-line/60 py-14">
+  <div class="max-w-wrap mx-auto px-5 sm:px-8 grid md:grid-cols-[1.6fr_1fr_1fr_1fr] gap-10">
+    <div>
+      <a href="#main" class="flex items-center gap-2.5 font-semibold text-lg mb-3">
+        <span class="w-7 h-7 rounded-lg grid place-items-center" style="background:linear-gradient(135deg,#6d5cff,#28e0d4)">
+          <svg class="w-4 h-4 text-base" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3a4 4 0 00-4 4 4 4 0 00-2 7 3.5 3.5 0 002 6 3 3 0 004 1 3 3 0 004-1 3.5 3.5 0 002-6 4 4 0 00-2-7 4 4 0 00-4-4z"/></svg>
+        </span>Cortex
+      </a>
+      <p class="text-sm text-muted-2 max-w-xs">The AI second brain that connects everything you read, write, and think.</p>
+    </div>
+    <div><h4 class="text-sm font-semibold mb-3">Product</h4><ul class="space-y-2 text-sm text-muted-2"><li><a href="#features" class="hover:text-ink">Features</a></li><li><a href="#pricing" class="hover:text-ink">Pricing</a></li><li><a href="#" class="hover:text-ink">Integrations</a></li><li><a href="#" class="hover:text-ink">Changelog</a></li></ul></div>
+    <div><h4 class="text-sm font-semibold mb-3">Company</h4><ul class="space-y-2 text-sm text-muted-2"><li><a href="#" class="hover:text-ink">About</a></li><li><a href="#" class="hover:text-ink">Blog</a></li><li><a href="#" class="hover:text-ink">Careers</a></li><li><a href="#" class="hover:text-ink">Security</a></li></ul></div>
+    <div><h4 class="text-sm font-semibold mb-3">Connect</h4><ul class="space-y-2 text-sm text-muted-2"><li><a href="#" class="hover:text-ink">X / Twitter</a></li><li><a href="#" class="hover:text-ink">Discord</a></li><li><a href="#" class="hover:text-ink">Contact</a></li></ul></div>
+  </div>
+  <div class="max-w-wrap mx-auto px-5 sm:px-8 mt-12 pt-6 border-t border-line/60 flex flex-col sm:flex-row justify-between gap-3 text-xs text-muted-2">
+    <span>© 2026 Cortex Labs, Inc. All rights reserved.</span>
+    <span class="flex gap-5"><a href="#" class="hover:text-ink">Privacy</a><a href="#" class="hover:text-ink">Terms</a><a href="#" class="hover:text-ink">SOC 2</a></span>
+  </div>
+</footer>
+
+<script>
+  // Nav background on scroll
+  const nav = document.getElementById('nav');
+  const setNav = () => {
+    const s = scrollY > 30;
+    nav.classList.toggle('bg-base/80', s);
+    nav.classList.toggle('backdrop-blur-xl', s);
+    nav.classList.toggle('border-b', s);
+    nav.classList.toggle('border-line', s);
+  };
+  addEventListener('scroll', setNav, { passive:true }); setNav();
+
+  // Reveal
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold:.12 });
+  document.querySelectorAll('.rv, .stagger').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
